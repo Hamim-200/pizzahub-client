@@ -21,6 +21,10 @@ const baseLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
+const darkPill = buttonVariants({
+  className: "bg-foreground text-background hover:bg-foreground/85",
+});
+
 export function Navbar() {
   const pathname = usePathname();
   const { data: session, isPending } = useSession();
@@ -38,17 +42,18 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between">
         <Logo />
 
+        {/* Desktop links */}
         <nav className="hidden items-center gap-1 md:flex">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               className={cn(
-                "rounded-md px-3 py-2 text-sm font-medium transition hover:bg-accent",
+                "rounded-full px-4 py-2 text-sm font-medium transition hover:bg-accent",
                 isActive(link.href) ? "text-primary" : "text-foreground/80"
               )}
             >
@@ -57,6 +62,7 @@ export function Navbar() {
           ))}
         </nav>
 
+        {/* Desktop auth area */}
         <div className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
           {isPending ? (
@@ -73,13 +79,14 @@ export function Navbar() {
               <Link href="/signin" className={buttonVariants({ variant: "ghost" })}>
                 Sign In
               </Link>
-              <Link href="/signup" className={buttonVariants()}>
+              <Link href="/signup" className={darkPill}>
                 Sign Up
               </Link>
             </>
           )}
         </div>
 
+        {/* Mobile */}
         <div className="flex items-center gap-1 md:hidden">
           <ThemeToggle />
           {!isPending && user ? (
@@ -113,7 +120,7 @@ export function Navbar() {
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium hover:bg-accent",
+                  "rounded-full px-4 py-2 text-sm font-medium hover:bg-accent",
                   isActive(link.href) ? "text-primary" : "text-foreground/80"
                 )}
               >
@@ -132,7 +139,7 @@ export function Navbar() {
                 <Link
                   href="/signup"
                   onClick={() => setOpen(false)}
-                  className={buttonVariants()}
+                  className={darkPill}
                 >
                   Sign Up
                 </Link>
